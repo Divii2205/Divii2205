@@ -207,11 +207,12 @@ ISO = "matrix(0.866 0.5 -0.866 0.5 {x:.1f} {y:.1f})"
 
 # ── hero ───────────────────────────────────────────────────────────────────
 TAG = ("Designer by heart.", "Developer in practice.")
-INTRO = ("I turn real-world problems into working products, from the first frame in Figma to the last "
-         "deploy, and I'll learn whatever unfamiliar tool it takes to get there.")
+INTRO = ("I enjoy turning ideas and real-world problems into working products. I love exploring new "
+         "technologies, building across AI, software and design, and learning whatever it takes to bring "
+         "an idea to life.")
 HERO_DESC = ("Divijaa Arjun. Designer by heart. Developer in practice. " + INTRO +
              " Software engineering, AI engineering and UI/UX design. Beside it, an exploded stack of three "
-             "layers of one product: a grid, a layout and the code, floating apart and together.")
+             "layers labelled experience, product and software, floating apart and together.")
 
 
 def typing(s, x, ys, size, period=9):
@@ -253,7 +254,7 @@ def layers(s, cx, top, k=1.0, labels=True):
                  ".fl0{animation:fl0 3.2s ease-in-out infinite alternate}"
                  ".fl1{animation:fl1 3.2s ease-in-out infinite alternate}"
                  ".fl2{animation:fl2 3.2s ease-in-out infinite alternate}")
-    names = ("code", "layout", "grid")
+    names = ("experience", "product", "software")
     for layer in (2, 1, 0):  # bottom plate first so upper plates occlude it
         ty = top + layer * gap
         s.g(f"fl{layer}")
@@ -304,13 +305,13 @@ def hero(theme, compact):
         s.end()
         typing(s, 0, (108, 132), 16)
         s.g("in", delay(.5))
-        for i, ln in enumerate(wrap(INTRO, "sans", 14.5, 430)):
-            s.text(0, 176 + i * 22, ln, "sans", 14.5, "ink2")
+        for i, ln in enumerate(wrap(INTRO, "sans", 14.5, 440)):
+            s.text(0, 170 + i * 22, ln, "sans", 14.5, "ink2")
         s.end()
         s.g("in", delay(.8))
         s.text(0, 262, "SOFTWARE  ·  AI ENGINEERING  ·  UI/UX DESIGN", "mono", 11, "muted", ls=.6)
         s.end()
-        layers(s, 640, 12)
+        layers(s, 612, 12)
         s.h = 276
     else:
         s = SVG(480, theme, "Divijaa Arjun — Designer by heart. Developer in practice.", HERO_DESC)
@@ -466,12 +467,20 @@ MORE = [
 ]
 
 
-def index_head(theme, compact):
-    s = SVG(480 if compact else 840, theme, "More work", "More work: three more repositories.")
-    s.text(0, 30, "More work", "sans-b", 21 if compact else 17, "ink", ls=-.2)
-    s.text(s.w, 30, f"{len(MORE)} repositories", "mono", 13 if compact else 11, "muted", anchor="end")
+def section_head(theme, compact, title, meta):
+    s = SVG(480 if compact else 840, theme, title, f"{title}: {meta}.")
+    s.text(0, 30, title, "sans-b", 21 if compact else 17, "ink", ls=-.2)
+    s.text(s.w, 30, meta, "mono", 13 if compact else 11, "muted", anchor="end")
     s.h = 44
     return s
+
+
+def index_head(theme, compact):
+    return section_head(theme, compact, "More work", f"{len(MORE)} repositories")
+
+
+def work_head(theme, compact):
+    return section_head(theme, compact, "Selected work", "featured project")
 
 
 def index_row(theme, compact, i):
@@ -549,7 +558,7 @@ def toolkit(theme, compact):
         cls = f"tk{r}"
         frm, to = ("0", f"-{period:.2f}px") if direction < 0 else (f"-{period:.2f}px", "0")
         s.css.append(f"@keyframes {cls}{{from{{transform:translateX({frm})}}to{{transform:translateX({to})}}}}"
-                     f".{cls}{{animation:{cls} {period / speed:.2f}s linear infinite}}")
+                     f".{cls}{{animation:{cls} {period / (speed * .8):.2f}s linear infinite}}")
         s.g(extra=' mask="url(#tm)"')
         s.g(cls)
         x = tx0
@@ -609,13 +618,46 @@ def podium(s, cx, base, k=1.0):
         s.end()
 
 
+SHOW_HACKATHON = False  # flip to True to bring back the ETHGlobal feature row and podium
+
+
 def recognition(theme, compact):
     W = 480 if compact else 840
-    s = SVG(W, theme, "Recognition", RECOG_DESC)
+    desc = RECOG_DESC if SHOW_HACKATHON else ("Recognition. Dean's List. All-Rounder of the Year 2025. "
+                                              "25+ students mentored. Event leadership.")
+    s = SVG(W, theme, "Recognition", desc)
     p = 22 if compact else 28
     header(s, p, 46, "Recognition", "2025 — 2026", compact)
     s.line(p, 66, W - p, 66, "faint")
-    if not compact:
+    if not SHOW_HACKATHON:
+        if compact:
+            y = 66
+            for i, (tag, title, sub) in enumerate(RECOG):
+                if i:
+                    s.line(p, y, W - p, y, "faint")
+                s.g("in", delay(.15 + i * .12))
+                s.text(p, y + 32, tag, "mono", 12.5, "muted", ls=.6)
+                s.text(p, y + 60, title, "sans-b", 19, "ink", ls=-.2)
+                s.text(p, y + 86, sub, "sans", 16, "ink2")
+                s.end()
+                y += 104
+            s.h = y + 6
+        else:
+            y0, colw = 66, (W - 2 * p) / 2
+            for i, (tag, title, sub) in enumerate(RECOG):
+                cx = p + (i % 2) * colw + (0 if i % 2 == 0 else 24)
+                top = y0 + (i // 2) * 84
+                s.g("in", delay(.15 + i * .12))
+                s.text(cx, top + 30, tag, "mono", 10.5, "muted", ls=.6)
+                s.text(cx, top + 54, title, "sans-b", 16, "ink", ls=-.2)
+                s.text(cx, top + 74, sub, "sans", 13, "ink2")
+                s.end()
+                if i % 2 == 0:
+                    s.line(p + colw, top + 14, p + colw, top + 74, "faint")
+                if i == 1:
+                    s.line(p, top + 84, W - p, top + 84, "faint")
+            s.h = y0 + 2 * 84 + 14
+    elif not compact:
         podium(s, 128, 172)
         tx = 260
         s.g("in", delay(.3))
@@ -767,10 +809,10 @@ def ic_build(s, x, y, k):
     s.end()
 
 
-HOBBIES = [("Designing", "grids & type", ic_design), ("Photography", "golden hour", ic_photo),
-           ("Sketching", "graphite, 2B", ic_sketch), ("Travelling", "window seat", ic_travel),
-           ("Nature walks", "no headphones", ic_nature), ("Adventure sports", "heights welcome", ic_adventure),
-           ("Reading", "one more chapter", ic_read), ("Building", "from scratch", ic_build)]
+HOBBIES = [("Designing", "feel and detail", ic_design), ("Photography", "memories", ic_photo),
+           ("Sketching", "portraits", ic_sketch), ("Travelling", "finding peace", ic_travel),
+           ("Nature walks", "embracing life", ic_nature), ("Adventure sports", "thrill of living", ic_adventure),
+           ("Reading", "imagination", ic_read), ("Building", "creativity", ic_build)]
 OFF_DESC = ("Off the keyboard, as eight small animated line drawings: designing (a curve drawing itself on an "
             "artboard), photography (a camera flash), sketching (a pencil drawing a line), travelling (a plane on a "
             "dotted route), nature walks (pines and a falling leaf), adventure sports (a paraglider over peaks), "
@@ -824,7 +866,7 @@ def offkeys(theme, compact):
 
 # ── main ───────────────────────────────────────────────────────────────────
 BUTTONS = [("linkedin", "LinkedIn"), ("x", "X"), ("email", "Email"), ("repos", "Repositories")]
-PANELS = {"hero": hero, "monsoonverse": monsoon, "more-head": index_head,
+PANELS = {"hero": hero, "work-head": work_head, "monsoonverse": monsoon, "more-head": index_head,
           "toolkit": toolkit, "recognition": recognition, "off-keyboard": offkeys}
 
 
