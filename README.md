@@ -5,7 +5,7 @@
 <p>
 <a href="https://linkedin.com/in/divijaa-arjun" title="LinkedIn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg?v=20261201d"><img src="assets/btn-linkedin-light.svg?v=20261201d" height="32" alt="LinkedIn"></picture></a>&nbsp;
 <a href="https://x.com/Divii2205" title="X"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-x-dark.svg?v=20261201d"><img src="assets/btn-x-light.svg?v=20261201d" height="32" alt="X"></picture></a>&nbsp;
-<a href="mailto:divijaa.24bcs10206@sst.scaler.com" title="Email"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg?v=20261201d"><img src="assets/btn-email-light.svg?v=20261201d" height="32" alt="Email"></picture></a>&nbsp;
+<a href="mailto:divijaa22am@gmail.com" title="Email"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg?v=20261201d"><img src="assets/btn-email-light.svg?v=20261201d" height="32" alt="Email"></picture></a>&nbsp;
 <a href="https://github.com/Divii2205?tab=repositories" title="All repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg?v=20261201d"><img src="assets/btn-repos-light.svg?v=20261201d" height="32" alt="All repositories"></picture></a>
 </p>
 
