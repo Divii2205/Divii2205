@@ -41,10 +41,6 @@
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/activity-compact-dark.svg"><source media="(max-width: 640px)" srcset="assets/activity-compact-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="100%" alt="Contribution activity over the last year, with a playhead sweeping the calendar."></picture>
 </p>
 
-<sub>Redrawn every morning by a GitHub Action in this repository.</sub>
-
 <p>
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/off-keyboard-compact-dark.svg?v=20261201d"><source media="(max-width: 640px)" srcset="assets/off-keyboard-compact-light.svg?v=20261201d"><source media="(prefers-color-scheme: dark)" srcset="assets/off-keyboard-dark.svg?v=20261201d"><img src="assets/off-keyboard-light.svg?v=20261201d" width="100%" alt="Off the keyboard: designing, photography, sketching, travelling, nature walks, adventure sports, reading and building."></picture>
 </p>
-
-<sub>Type: Inter Tight and JetBrains Mono, under the SIL Open Font License. Every image here is drawn by <code>scripts/build.py</code>.</sub>
